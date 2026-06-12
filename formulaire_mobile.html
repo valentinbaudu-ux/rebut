@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#060A12">
+<title>Anomalie Frais — Carrefour</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #060A12;
+    --surface: #0D1525;
+    --card:    #121E32;
+    --border:  rgba(255,255,255,0.08);
+    --cyan:    #00C2FF;
+    --red:     #FF4560;
+    --orange:  #FF8C00;
+    --green:   #00D084;
+    --purple:  #775DD0;
+    --text:    #E0EAFF;
+    --muted:   #4A6080;
+    --radius:  16px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 100px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(6,10,18,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .header-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .header-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .header-title { font-size: 15px; font-weight: 800; }
+  .header-title span { color: var(--cyan); }
+  .header-sub { font-size: 10px; color: var(--muted); }
+
+  .conn-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green);
+    animation: blink 2.5s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+  /* ── STEPS ── */
+  .steps-bar {
+    display: flex; gap: 4px;
+    padding: 16px 20px 0;
+  }
+
+  .step-dot {
+    flex: 1; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,0.1);
+    transition: background .3s;
+  }
+
+  .step-dot.active   { background: var(--cyan); }
+  .step-dot.done     { background: var(--green); }
+
+  .step-label {
+    text-align: center;
+    font-size: 11px; color: var(--muted);
+    padding: 6px 20px 0;
+    font-weight: 600;
+  }
+
+  /* ── PAGES ── */
+  .pages { overflow: hidden; position: relative; }
+
+  .page {
+    display: none;
+    padding: 20px;
+    animation: slide-in .3s ease both;
+  }
+
+  .page.active { display: block; }
+
+  @keyframes slide-in {
+    from { opacity:0; transform: translateX(24px); }
+    to   { opacity:1; transform: translateX(0); }
+  }
+
+  /* ── SECTIONS ── */
+  .section-label {
+    font-size: 9px; font-weight: 800;
+    letter-spacing: 1.8px; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: rgba(0,194,255,0.2);
+  }
+
+  /* ── FORM FIELDS ── */
+  .field { margin-bottom: 16px; }
+
+  label {
+    display: block;
+    font-size: 11px; font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: .6px; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(0,194,255,0.1);
+  }
+
+  textarea { resize: none; height: 90px; }
+
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A6080' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+
+  select option { background: #0D1525; }
+
+  /* ── SELECTOR GRIDS ── */
+  .sel-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sel-grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .sel-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .18s;
+    user-select: none;
+  }
+
+  .sel-btn .sel-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8px;
+    transition: transform .2s;
+  }
+
+  .sel-btn .sel-title { font-size: 12px; font-weight: 700; }
+  .sel-btn .sel-sub   { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .sel-btn.selected   { transform: scale(.97); }
+  .sel-btn.selected .sel-icon { transform: scale(1.1); }
+
+  /* Type buttons */
+  .type-btn.selected  { border-color: var(--cyan); background: rgba(0,194,255,.1); }
+  .type-btn.selected .sel-title { color: var(--cyan); }
+
+  /* Gravité */
+  .grav-urgent.selected    { border-color: var(--red);    background: rgba(255,69,96,.12); }
+  .grav-modere.selected    { border-color: var(--orange); background: rgba(255,140,0,.12); }
+  .grav-nonurgent.selected { border-color: var(--cyan);   background: rgba(0,194,255,.1); }
+
+  /* Statut */
+  .stat-ouvert.selected    { border-color: var(--red);    background: rgba(255,69,96,.12); }
+  .stat-contact.selected   { border-color: var(--purple); background: rgba(119,93,208,.12); }
+  .stat-action.selected    { border-color: var(--orange); background: rgba(255,140,0,.12); }
+  .stat-resol.selected     { border-color: var(--cyan);   background: rgba(0,194,255,.1); }
+
+  /* ── PHOTO UPLOAD ── */
+  .photo-zone {
+    border: 2px dashed rgba(119,93,208,.35);
+    border-radius: 16px;
+    background: rgba(119,93,208,.05);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+  }
+
+  .photo-zone.has-photo { padding: 0; border-style: solid; border-color: var(--purple); }
+  .photo-zone.dragover  { border-color: var(--cyan); background: rgba(0,194,255,.08); }
+
+  .photo-zone input[type=file] { display: none; }
+
+  .photo-zone img {
+    width: 100%; border-radius: 14px;
+    max-height: 220px; object-fit: cover;
+    display: block;
+  }
+
+  .photo-delete {
+    position: absolute; top: 10px; right: 10px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.2);
+    color: #fff; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .photo-icons { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; }
+
+  .photo-icon-btn {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer;
+    transition: transform .18s;
+  }
+  .photo-icon-btn:active { transform: scale(.9); }
+  .photo-icon-camera { background: rgba(119,93,208,.2); border: 1.5px solid rgba(119,93,208,.4); }
+  .photo-icon-gallery { background: rgba(0,194,255,.1); border: 1.5px solid rgba(0,194,255,.3); }
+
+  /* ── BOTTOM NAV / BUTTONS ── */
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(6,10,18,.97);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex; gap: 10px;
+    z-index: 100;
+  }
+
+  .btn {
+    flex: 1; padding: 16px;
+    border-radius: 14px; border: none;
+    font-size: 15px; font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer; transition: all .18s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  .btn:active { transform: scale(.97); }
+
+  .btn-back {
+    background: var(--card);
+    color: rgba(255,255,255,.5);
+    border: 1.5px solid var(--border);
+    flex: 0 0 56px;
+  }
+
+  .btn-next {
+    background: var(--cyan);
+    color: #000;
+    flex: 1;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--cyan), var(--purple));
+    color: #fff;
+    flex: 1;
+  }
+
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* ── SUCCESS SCREEN ── */
+  .success-screen {
+    display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    min-height: 70vh; padding: 40px 20px; text-align: center;
+  }
+
+  .success-screen.show { display: flex; }
+
+  .success-ring {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(0,208,132,.15);
+    border: 3px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; margin-bottom: 24px;
+    animation: success-pop .5s cubic-bezier(.34,1.56,.64,1) both;
+  }
+
+  @keyframes success-pop {
+    from { transform: scale(0) rotate(-20deg); opacity:0; }
+    to   { transform: scale(1) rotate(0); opacity:1; }
+  }
+
+  .success-title { font-size: 24px; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+  .success-sub   { font-size: 14px; color: var(--muted); max-width: 260px; line-height: 1.6; }
+  .success-id    { margin-top: 16px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 20px; font-size: 18px; font-weight: 800; color: var(--cyan); }
+
+  .btn-new {
+    margin-top: 24px; padding: 16px 32px;
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: 14px; color: var(--text);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all .18s;
+  }
+  .btn-new:active { transform: scale(.97); }
+
+  /* ── LOADING OVERLAY ── */
+  .loading-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(6,10,18,.9); backdrop-filter: blur(8px);
+    z-index: 999; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px;
+  }
+
+  .loading-overlay.show { display: flex; }
+
+  .loader {
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 3px solid rgba(0,194,255,.2);
+    border-top-color: var(--cyan);
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .loading-step { font-size: 12px; color: var(--cyan); font-weight: 600; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 20px;
+    font-size: 13px; font-weight: 600;
+    box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    z-index: 9999; white-space: nowrap;
+    animation: toast-in .3s ease both;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  @keyframes toast-in {
+    from { opacity:0; transform: translateX(-50%) translateY(-10px); }
+    to   { opacity:1; transform: translateX(-50%) translateY(0); }
+  }
+
+  .toast.error  { border-left: 3px solid var(--red);   }
+  .toast.success{ border-left: 3px solid var(--green); }
+
+  /* ── SETTINGS PANEL ── */
+  .settings-panel {
+    display: none;
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,.7); backdrop-filter: blur(8px);
+  }
+
+  .settings-panel.open { display: block; }
+
+  .settings-sheet {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--surface); border-radius: 24px 24px 0 0;
+    padding: 24px 20px 40px;
+    animation: sheet-up .3s ease both;
+  }
+
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+
+  .settings-handle {
+    width: 40px; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,.2);
+    margin: 0 auto 20px;
+  }
+
+  .settings-title { font-size: 17px; font-weight: 800; margin-bottom: 16px; }
+
+  /* ── MISC ── */
+  .required { color: var(--cyan); }
+
+  .field-hint {
+    font-size: 11px; color: var(--muted);
+    margin-top: 5px; padding-left: 4px;
+  }
+
+  .progress-info {
+    display: flex; justify-content: space-between;
+    font-size: 11px; color: var(--muted);
+    padding: 8px 20px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">
+    <div class="header-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M1 4h13a1 1 0 0 1 1 1v9H1V4z" fill="white" opacity=".9"/>
+        <path d="M15 8h4.5L22 11.5V14h-7V8z" fill="white" opacity=".7"/>
+        <circle cx="5" cy="15.5" r="1.6" fill="#060A12" stroke="#00C2FF" stroke-width="1.3"/>
+        <circle cx="19" cy="15.5" r="1.6" fill="#060A12" stroke="#00C2FF" stroke-width="1.3"/>
+      </svg>
+    </div>
+    <div>
+      <div class="header-title">Anomalie <span>Frais</span></div>
+      <div class="header-sub">Carrefour · Entrepôt</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div class="conn-dot" id="conn-dot" title="Connexion"></div>
+    <button onclick="openSettings()" style="width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- STEPS -->
+<div class="steps-bar" id="steps-bar">
+  <div class="step-dot active" id="step-0"></div>
+  <div class="step-dot" id="step-1"></div>
+  <div class="step-dot" id="step-2"></div>
+  <div class="step-dot" id="step-3"></div>
+</div>
+<div class="progress-info">
+  <span id="step-label-txt">Étape 1 / 4</span>
+  <span id="step-name-txt" style="color:var(--cyan)">Identification</span>
+</div>
+
+<!-- PAGES -->
+<div class="pages" id="pages-wrap">
+
+  <!-- PAGE 1 : Identification -->
+  <div class="page active" id="page-0">
+    <div style="margin-bottom:20px">
+      <div class="section-label">📋 Identification</div>
+    </div>
+
+    <div class="field">
+      <label>Fournisseur <span class="required">*</span></label>
+      <input type="text" id="m-fourn" placeholder="Ex: NESTLE, DANONE…" list="m-fourn-list" autocomplete="off" autocapitalize="words">
+      <datalist id="m-fourn-list"></datalist>
+    </div>
+
+    <div class="field">
+      <label>Code IFLS</label>
+      <input type="text" id="m-ifls" placeholder="IFLS12345" inputmode="text">
+    </div>
+
+    <div class="field">
+      <label>Désignation produit <span class="required">*</span></label>
+      <input type="text" id="m-desig" placeholder="Nom du produit concerné" autocapitalize="sentences">
+    </div>
+
+    <div class="field">
+      <label>Date de détection</label>
+      <input type="date" id="m-date">
+    </div>
+  </div>
+
+  <!-- PAGE 2 : Anomalie -->
+  <div class="page" id="page-1">
+    <div style="margin-bottom:20px">
+      <div class="section-label">⚠️ Type d'anomalie</div>
+    </div>
+
+    <div class="sel-grid-2" style="margin-bottom:24px">
+      <div class="sel-btn type-btn" data-val="Ligne blanche sur code barre" onclick="selectBtn(this,'type')">
+        <div class="sel-icon" style="background:rgba(0,194,255,.1)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="4" width="2" height="16" rx="1" fill="var(--cyan)"/>
+            <rect x="7" y="4" width="1" height="16" rx=".5" fill="var(--cyan)" opacity=".7"/>
+            <rect x="10" y="4" width="3" height="16" rx="1" fill="var(--cyan)"/>
+            <rect x="15" y="4" width="1" height="16" rx=".5" fill="var(--cyan)" opacity=".7"/>
+            <rect x="18" y="4" width="3" height="16" rx="1" fill="var(--cyan)"/>
+            <line x1="3" y1="12" x2="21" y2="12" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="sel-title">Ligne blanche</div>
+        <div class="sel-sub">Code barre</div>
+      </div>
+      <div class="sel-btn type-btn" data-val="Placement étiquette" onclick="selectBtn(this,'type')">
+        <div class="sel-icon" style="background:rgba(0,194,255,.1)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M3 7l9-4 9 4v10l-9 4-9-4V7z" stroke="var(--cyan)" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="2.5" fill="var(--cyan)" opacity=".7"/>
+          </svg>
+        </div>
+        <div class="sel-title">Placement</div>
+        <div class="sel-sub">Étiquette</div>
+      </div>
+      <div class="sel-btn type-btn" data-val="Encodage" onclick="selectBtn(this,'type')">
+        <div class="sel-icon" style="background:rgba(0,194,255,.1)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <polyline points="16 18 22 12 16 6" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round"/>
+            <polyline points="8 6 2 12 8 18" stroke="var(--cyan)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="sel-title">Encodage</div>
+        <div class="sel-sub">EAN / données</div>
+      </div>
+      <div class="sel-btn type-btn" data-val="Qualité d'impression" onclick="selectBtn(this,'type')">
+        <div class="sel-icon" style="background:rgba(0,194,255,.1)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="8" width="18" height="10" rx="2" stroke="var(--cyan)" stroke-width="2"/>
+            <path d="M7 8V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3" stroke="var(--cyan)" stroke-width="2"/>
+            <circle cx="17" cy="13" r="1.5" fill="var(--cyan)"/>
+            <rect x="6" y="15" width="8" height="1.5" rx=".75" fill="var(--cyan)" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="sel-title">Impression</div>
+        <div class="sel-sub">Qualité défaut</div>
+      </div>
+    </div>
+    <input type="hidden" id="m-type">
+
+    <div class="section-label">🚨 Gravité</div>
+
+    <div class="sel-grid-2" style="gap:10px">
+      <div class="sel-btn grav-urgent" data-val="urgent" onclick="selectBtn(this,'grav')" style="grid-column:1/-1">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="sel-icon" style="background:rgba(255,69,96,.15);border:2px solid var(--red);margin:0;flex-shrink:0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 20h20L12 2z" stroke="var(--red)" stroke-width="2.2" stroke-linejoin="round"/><line x1="12" y1="9" x2="12" y2="14" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.3" fill="var(--red)"/></svg>
+          </div>
+          <div style="text-align:left">
+            <div class="sel-title">🔴 URGENT</div>
+            <div class="sel-sub">Traitement immédiat requis</div>
+          </div>
+        </div>
+      </div>
+      <div class="sel-btn grav-modere" data-val="urgence-moderee" onclick="selectBtn(this,'grav')">
+        <div class="sel-icon" style="background:rgba(255,140,0,.15);border:2px solid var(--orange);margin:0 auto 6px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--orange)" stroke-width="2.2"/><line x1="12" y1="7" x2="12" y2="13" stroke="var(--orange)" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="var(--orange)"/></svg>
+        </div>
+        <div class="sel-title">🟠 MODÉRÉ</div>
+        <div class="sel-sub">Sous 48h</div>
+      </div>
+      <div class="sel-btn grav-nonurgent" data-val="non-urgent" onclick="selectBtn(this,'grav')">
+        <div class="sel-icon" style="background:rgba(0,194,255,.1);border:2px solid var(--cyan);margin:0 auto 6px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--cyan)" stroke-width="2.2"/><line x1="12" y1="8" x2="12" y2="12" stroke="var(--cyan)" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1.3" fill="var(--cyan)"/></svg>
+        </div>
+        <div class="sel-title">🔵 NON URGENT</div>
+        <div class="sel-sub">À planifier</div>
+      </div>
+    </div>
+    <input type="hidden" id="m-grav">
+  </div>
+
+  <!-- PAGE 3 : Photo + Notes -->
+  <div class="page" id="page-2">
+    <div style="margin-bottom:20px">
+      <div class="section-label">📷 Photo de l'anomalie</div>
+    </div>
+
+    <div class="photo-zone" id="photo-zone">
+      <input type="file" id="m-photo-input" accept="image/*" onchange="photoChosen(this)" style="display:none">
+      <div id="photo-placeholder">
+        <div class="photo-icons">
+          <div class="photo-icon-btn photo-icon-camera" onclick="openCamera()">📷</div>
+          <div class="photo-icon-btn photo-icon-gallery" onclick="openGallery()">🖼️</div>
+        </div>
+        <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.5)">Photographier l'anomalie</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px">Caméra ou galerie</div>
+      </div>
+      <div id="photo-preview-wrap" style="display:none;position:relative">
+        <img id="m-photo-preview" alt="Aperçu" style="cursor:pointer" onclick="openLightboxMobile()">
+        <button class="photo-delete" onclick="removePhoto()">✕</button>
+      </div>
+    </div>
+    <input type="hidden" id="m-photo-data">
+
+    <div style="height:20px"></div>
+    <div class="section-label">📝 Notes</div>
+
+    <div class="field">
+      <label>Description <span style="color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0">(optionnel)</span></label>
+      <textarea id="m-desc" placeholder="Décrivez l'anomalie en détail…"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Responsable</label>
+      <input type="text" id="m-resp" placeholder="Votre nom" autocapitalize="words">
+    </div>
+  </div>
+
+  <!-- PAGE 4 : Statut + Récap -->
+  <div class="page" id="page-3">
+    <div style="margin-bottom:20px">
+      <div class="section-label">📊 Statut de traitement</div>
+    </div>
+
+    <div class="sel-grid-2" style="margin-bottom:24px">
+      <div class="sel-btn stat-ouvert" data-val="ouvert" onclick="selectBtn(this,'stat')">
+        <div class="sel-icon" style="background:rgba(255,69,96,.15);border:2px solid var(--red);margin:0 auto 6px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--red)" stroke-width="2.2"/><line x1="12" y1="7" x2="12" y2="13" stroke="var(--red)" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="var(--red)"/></svg>
+        </div>
+        <div class="sel-title">OUVERT</div>
+        <div class="sel-sub">Nouvelle</div>
+      </div>
+      <div class="sel-btn stat-contact" data-val="contact-fournisseur" onclick="selectBtn(this,'stat')">
+        <div class="sel-icon" style="background:rgba(119,93,208,.15);border:2px solid var(--purple);margin:0 auto 6px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2.5" stroke="var(--purple)" stroke-width="2"/><path d="M2 8l10 6 10-6" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="sel-title">CONTACT</div>
+        <div class="sel-sub">Fournisseur contacté</div>
+      </div>
+      <div class="sel-btn stat-action" data-val="action-mise-en-place" onclick="selectBtn(this,'stat')">
+        <div class="sel-icon" style="background:rgba(255,140,0,.15);border:2px solid var(--orange);margin:0 auto 6px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.5 5 5.5.8-4 3.9.95 5.5L12 15.5l-4.95 2.7.95-5.5L4 8.8l5.5-.8L12 2z" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="sel-title">ACTION</div>
+        <div class="sel-sub">En cours</div>
+      </div>
+      <div class="sel-btn stat-resol" data-val="resolution-en-cours" onclick="selectBtn(this,'stat')">
+        <div class="sel-icon" style="background:rgba(0,194,255,.1);border:2px solid var(--cyan);margin:0 auto 6px">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="var(--cyan)" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6" stroke="var(--cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="sel-title">RÉSOLUTION</div>
+        <div class="sel-sub">En cours</div>
+      </div>
+    </div>
+    <input type="hidden" id="m-stat">
+
+    <!-- Récap -->
+    <div class="section-label">✅ Récapitulatif</div>
+    <div id="recap-box" style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+
+</div><!-- end pages -->
+
+<!-- SUCCESS -->
+<div class="success-screen" id="success-screen">
+  <div class="success-ring">✅</div>
+  <div class="success-title">Anomalie enregistrée !</div>
+  <div class="success-sub">Les données ont été envoyées vers Google Sheets et la photo uploadée sur Drive.</div>
+  <div class="success-id" id="success-id">ANO-0001</div>
+  <button class="btn-new" onclick="resetForm()">+ Saisir une nouvelle anomalie</button>
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar" id="bottom-bar">
+  <button class="btn btn-back" id="btn-back" onclick="prevPage()" style="display:none">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </button>
+  <button class="btn btn-next" id="btn-next" onclick="nextPage()">
+    Continuer →
+  </button>
+</div>
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="loader"></div>
+  <div class="loading-text" id="loading-text">Envoi en cours…</div>
+  <div class="loading-step" id="loading-step"></div>
+</div>
+
+<!-- SETTINGS PANEL -->
+<div class="settings-panel" id="settings-panel" onclick="closeSettings(event)">
+  <div class="settings-sheet">
+    <div class="settings-handle"></div>
+    <div class="settings-title">⚙️ Configuration</div>
+    <div class="field">
+      <label>URL Apps Script Google Sheets</label>
+      <input type="url" id="s-gs-url" placeholder="https://script.google.com/macros/s/…">
+      <div class="field-hint">Même URL que sur le dashboard principal</div>
+    </div>
+    <div class="field">
+      <label>Votre nom (pré-rempli)</label>
+      <input type="text" id="s-user-name" placeholder="Prénom Nom" autocapitalize="words">
+    </div>
+    <button onclick="saveSettings()" style="width:100%;padding:16px;border-radius:14px;background:var(--cyan);color:#000;font-size:15px;font-weight:700;font-family:'Inter',sans-serif;border:none;cursor:pointer;margin-top:8px">
+      💾 Enregistrer
+    </button>
+    <button onclick="closeSettings()" style="width:100%;padding:14px;border-radius:14px;background:transparent;color:var(--muted);font-size:14px;font-family:'Inter',sans-serif;border:none;cursor:pointer;margin-top:8px">
+      Fermer
+    </button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════
+//  CONFIG
+// ═══════════════════════════════════
+let gsUrl    = localStorage.getItem('m_gsUrl') || 'https://script.google.com/macros/s/AKfycbxEKmvA1uDt-uo7A-diYMfec2DfhJm4IiRYm91WaFJTF2iX0uPsVdyK5fFN7cTjaYDO/exec';
+let userName = localStorage.getItem('m_userName') || '';
+let currentPage = 0;
+const TOTAL_PAGES = 4;
+let photoBase64 = '';
+
+const STEP_NAMES = ['Identification','Anomalie','Photo & Notes','Statut'];
+
+// ═══════════════════════════════════
+//  INIT
+// ═══════════════════════════════════
+window.onload = () => {
+  document.getElementById('m-date').value = new Date().toISOString().split('T')[0];
+  if(userName) document.getElementById('m-resp').value = userName;
+
+  // Default statut = ouvert
+  const defStat = document.querySelector('.stat-ouvert');
+  if(defStat) selectBtn(defStat,'stat');
+
+  checkConnection();
+  loadFournList();
+  updateNav();
+};
+
+// ═══════════════════════════════════
+//  CONNEXION
+// ═══════════════════════════════════
+async function checkConnection() {
+  const dot = document.getElementById('conn-dot');
+  if(!gsUrl) { dot.style.background = 'var(--muted)'; return; }
+  try {
+    const r = await fetch(gsUrl+'?t='+Date.now());
+    const j = await r.json();
+    dot.style.background = j.success ? 'var(--green)' : 'var(--red)';
+  } catch(e) {
+    dot.style.background = 'var(--red)';
+  }
+}
+
+async function loadFournList() {
+  if(!gsUrl) return;
+  try {
+    const r = await fetch(gsUrl+'?t='+Date.now());
+    const j = await r.json();
+    if(j.success && j.data) {
+      const fourns = [...new Set(j.data.map(d=>d.Fournisseur).filter(Boolean))].sort();
+      const dl = document.getElementById('m-fourn-list');
+      dl.innerHTML = fourns.map(f=>`<option value="${f}">`).join('');
+    }
+  } catch(e){}
+}
+
+// ═══════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════
+function updateNav() {
+  // Steps
+  for(let i=0;i<TOTAL_PAGES;i++){
+    const dot = document.getElementById('step-'+i);
+    if(!dot) continue;
+    dot.className = 'step-dot' + (i<currentPage?' done':i===currentPage?' active':'');
+  }
+  document.getElementById('step-label-txt').textContent = `Étape ${currentPage+1} / ${TOTAL_PAGES}`;
+  document.getElementById('step-name-txt').textContent = STEP_NAMES[currentPage];
+
+  // Buttons
+  document.getElementById('btn-back').style.display = currentPage>0?'flex':'none';
+  const btnNext = document.getElementById('btn-next');
+  if(currentPage === TOTAL_PAGES-1) {
+    btnNext.textContent = '✅ Envoyer';
+    btnNext.className = 'btn btn-submit';
+    btnNext.onclick = submitForm;
+  } else {
+    btnNext.textContent = 'Continuer →';
+    btnNext.className = 'btn btn-next';
+    btnNext.onclick = nextPage;
+  }
+
+  // Update récap on last page
+  if(currentPage === TOTAL_PAGES-1) updateRecap();
+}
+
+function nextPage() {
+  if(!validatePage()) return;
+  if(currentPage >= TOTAL_PAGES-1) return;
+  document.getElementById('page-'+currentPage).classList.remove('active');
+  currentPage++;
+  const p = document.getElementById('page-'+currentPage);
+  p.classList.add('active');
+  p.style.animation = 'none';
+  setTimeout(()=>p.style.animation='',10);
+  updateNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function prevPage() {
+  if(currentPage <= 0) return;
+  document.getElementById('page-'+currentPage).classList.remove('active');
+  currentPage--;
+  document.getElementById('page-'+currentPage).classList.add('active');
+  updateNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function validatePage() {
+  if(currentPage===0) {
+    if(!val('m-fourn')) { showToast('Le fournisseur est requis','error'); return false; }
+    if(!val('m-desig')) { showToast('La désignation est requise','error'); return false; }
+  }
+  if(currentPage===1) {
+    if(!val('m-type')) { showToast('Sélectionnez un type d\'anomalie','error'); return false; }
+    if(!val('m-grav')) { showToast('Sélectionnez une gravité','error'); return false; }
+  }
+  return true;
+}
+
+function val(id) { return document.getElementById(id).value.trim(); }
+
+// ═══════════════════════════════════
+//  SELECTORS
+// ═══════════════════════════════════
+const selGroups = { type:'.type-btn', grav:'.grav-urgent,.grav-modere,.grav-nonurgent', stat:'.stat-ouvert,.stat-contact,.stat-action,.stat-resol' };
+const selFields = { type:'m-type', grav:'m-grav', stat:'m-stat' };
+
+function selectBtn(el, group) {
+  document.querySelectorAll(selGroups[group]).forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById(selFields[group]).value = el.dataset.val;
+}
+
+// ═══════════════════════════════════
+//  PHOTO — iOS compatible
+// ═══════════════════════════════════
+function openCamera() {
+  const input = document.getElementById('m-photo-input');
+  input.setAttribute('capture', 'environment');
+  input.click();
+}
+
+function openGallery() {
+  const input = document.getElementById('m-photo-input');
+  input.removeAttribute('capture');
+  input.click();
+}
+
+function triggerPhoto() {
+  if(photoBase64) return;
+  openGallery();
+}
+
+function photoChosen(input) {
+  const file = input.files[0];
+  if(!file) return;
+  if(file.size > 15*1024*1024) { showToast('Fichier trop lourd (max 15Mo)','error'); return; }
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      // iPhone photos = 12MP+ → on réduit agressivement
+      const MAX = 800; // max 800px (au lieu de 1200)
+      let w=img.width, h=img.height;
+      if(w>MAX||h>MAX) {
+        if(w>h){h=Math.round(h*MAX/w);w=MAX;}
+        else{w=Math.round(w*MAX/h);h=MAX;}
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      // Qualité 0.5 au lieu de 0.72 — cible < 200Ko
+      const compressed = canvas.toDataURL('image/jpeg', 0.5);
+
+      // Vérif taille finale — si encore trop lourd on recompresse
+      const sizeKo = Math.round(compressed.length * 0.75 / 1024);
+      let final = compressed;
+      if (sizeKo > 300) {
+        // 2ème passe de compression
+        const canvas2 = document.createElement('canvas');
+        const MAX2 = 600;
+        let w2=w, h2=h;
+        if(w2>MAX2||h2>MAX2){
+          if(w2>h2){h2=Math.round(h2*MAX2/w2);w2=MAX2;}
+          else{w2=Math.round(w2*MAX2/h2);h2=MAX2;}
+        }
+        canvas2.width=w2; canvas2.height=h2;
+        canvas2.getContext('2d').drawImage(img,0,0,w2,h2);
+        final = canvas2.toDataURL('image/jpeg', 0.45);
+      }
+
+      photoBase64 = final;
+      document.getElementById('m-photo-data').value = final;
+      document.getElementById('m-photo-preview').src = final;
+      document.getElementById('photo-placeholder').style.display = 'none';
+      document.getElementById('photo-preview-wrap').style.display = 'block';
+      document.getElementById('photo-zone').classList.add('has-photo');
+
+      const finalKo = Math.round(final.length * 0.75 / 1024);
+      showToast(`Photo compressée · ${finalKo}Ko ✓`, 'success');
+    };
+    img.onerror = () => showToast('Erreur de lecture de la photo','error');
+    img.src = e.target.result;
+  };
+  reader.onerror = () => showToast('Erreur de lecture du fichier','error');
+  reader.readAsDataURL(file);
+}
+
+function removePhoto() {
+  photoBase64 = '';
+  document.getElementById('m-photo-data').value = '';
+  document.getElementById('m-photo-input').value = '';
+  document.getElementById('photo-placeholder').style.display = 'block';
+  document.getElementById('photo-preview-wrap').style.display = 'none';
+  document.getElementById('photo-zone').classList.remove('has-photo');
+}
+
+function openLightboxMobile() {
+  if(!photoBase64) return;
+  const w = window.open('','_blank');
+  w.document.write(`<html><body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="${photoBase64}" style="max-width:100%;max-height:100vh;object-fit:contain"></body></html>`);
+}
+
+// ═══════════════════════════════════
+//  RÉCAP
+// ═══════════════════════════════════
+const gravLabels = {'urgent':'🔴 Urgent','urgence-moderee':'🟠 Urgence modérée','non-urgent':'🔵 Non urgent'};
+const statLabels = {'ouvert':'🔴 Ouvert','contact-fournisseur':'🟣 Contact fournisseur','action-mise-en-place':'🟠 Action mise en place','resolution-en-cours':'🔵 Résolution en cours'};
+
+function updateRecap() {
+  const items = [
+    ['Fournisseur',  val('m-fourn')||'—'],
+    ['IFLS',         val('m-ifls')||'—'],
+    ['Désignation',  val('m-desig')||'—'],
+    ['Type',         val('m-type')||'—'],
+    ['Gravité',      gravLabels[val('m-grav')]||'—'],
+    ['Statut',       statLabels[val('m-stat')]||'—'],
+    ['Date',         val('m-date')||'—'],
+    ['Responsable',  val('m-resp')||'—'],
+    ['Photo',        photoBase64?'✅ Oui':'❌ Non'],
+  ];
+  document.getElementById('recap-box').innerHTML = items.map(([k,v])=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+      <span style="font-size:11.5px;color:var(--muted)">${k}</span>
+      <span style="font-size:12.5px;font-weight:600;text-align:right;max-width:60%">${v}</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════
+//  SUBMIT
+// ═══════════════════════════════════
+async function submitForm() {
+  if(!validatePage()) return;
+  if(!val('m-stat')) { showToast('Sélectionnez un statut','error'); return; }
+  if(!gsUrl) { showToast('Configurez l\'URL dans les paramètres ⚙️','error'); return; }
+
+  const loadEl = document.getElementById('loading-overlay');
+  const loadTxt = document.getElementById('loading-text');
+  const loadStep = document.getElementById('loading-step');
+  loadEl.classList.add('show');
+
+  try {
+    // 1. Upload photo si présente
+    let photoUrl = '';
+    if(photoBase64) {
+      loadTxt.textContent = 'Upload photo…';
+      loadStep.textContent = 'Google Drive';
+      try {
+        const fd = new FormData();
+        fd.append('payload', JSON.stringify({
+          action:'upload_photo', base64:photoBase64,
+          mimeType:'image/jpeg',
+          filename:`ANO_${val('m-fourn')}_${Date.now()}.jpg`
+        }));
+        const r = await fetch(gsUrl, {method:'POST', body:fd});
+        // Utilise text() puis parse pour éviter les erreurs CORS sur iOS
+        const txt = await r.text();
+        console.log('Upload response:', txt.substring(0,200));
+        try {
+          const j = JSON.parse(txt);
+          if(j.success && j.photoUrl) {
+            photoUrl = j.photoUrl;
+            console.log('PhotoUrl OK:', photoUrl);
+          } else {
+            console.warn('Upload sans photoUrl:', j);
+          }
+        } catch(parseErr) {
+          console.error('Parse error:', parseErr, txt.substring(0,100));
+        }
+      } catch(fetchErr) {
+        console.error('Fetch error:', fetchErr);
+        showToast('⚠️ Photo non uploadée sur Drive', 'error');
+      }
+    }
+
+    // 2. Générer ID
+    loadTxt.textContent = 'Enregistrement…';
+    loadStep.textContent = 'Google Sheets';
+
+    const nowId = 'ANO-M-' + Date.now().toString().slice(-6);
+    const data = {
+      ID:             nowId,
+      Date:           val('m-date'),
+      Fournisseur:    val('m-fourn').toUpperCase(),
+      IFLS:           val('m-ifls'),
+      Designation:    val('m-desig'),
+      Type:           val('m-type'),
+      Severite:       val('m-grav'),
+      Statut:         val('m-stat'),
+      Emails:         '',
+      Responsable:    val('m-resp'),
+      PhotoUrl:       photoUrl,
+      DateResolution: '',
+      Relances:       '{}',
+      Historique:     JSON.stringify([{date:new Date().toISOString(),texte:'Anomalie créée depuis formulaire mobile',auteur:val('m-resp')||'Mobile'}]),
+    };
+
+    const fd2 = new FormData();
+    fd2.append('payload', JSON.stringify({action:'add', data}));
+    const r2 = await fetch(gsUrl,{method:'POST',body:fd2});
+    const j2 = await r2.json();
+
+    loadEl.classList.remove('show');
+
+    if(j2.success) {
+      showSuccess(nowId);
+    } else {
+      showToast('Erreur d\'envoi — vérifiez la connexion','error');
+    }
+  } catch(e) {
+    loadEl.classList.remove('show');
+    showToast('Erreur réseau — réessayez','error');
+  }
+}
+
+function showSuccess(id) {
+  document.getElementById('pages-wrap').style.display = 'none';
+  document.getElementById('steps-bar').style.display = 'none';
+  document.querySelector('.progress-info').style.display = 'none';
+  document.getElementById('bottom-bar').style.display = 'none';
+  document.getElementById('success-id').textContent = id;
+  document.getElementById('success-screen').classList.add('show');
+}
+
+function resetForm() {
+  // Reset all fields
+  ['m-fourn','m-ifls','m-desig','m-type','m-grav','m-stat','m-desc','m-resp'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+  document.getElementById('m-date').value = new Date().toISOString().split('T')[0];
+  if(userName) document.getElementById('m-resp').value = userName;
+  removePhoto();
+  document.querySelectorAll('.sel-btn').forEach(b=>b.classList.remove('selected'));
+  const defStat = document.querySelector('.stat-ouvert');
+  if(defStat) selectBtn(defStat,'stat');
+
+  currentPage = 0;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-0').classList.add('active');
+
+  document.getElementById('pages-wrap').style.display = 'block';
+  document.getElementById('steps-bar').style.display = 'flex';
+  document.querySelector('.progress-info').style.display = 'flex';
+  document.getElementById('bottom-bar').style.display = 'flex';
+  document.getElementById('success-screen').classList.remove('show');
+  updateNav();
+}
+
+// ═══════════════════════════════════
+//  SETTINGS
+// ═══════════════════════════════════
+function openSettings() {
+  document.getElementById('s-gs-url').value = gsUrl;
+  document.getElementById('s-user-name').value = userName;
+  document.getElementById('settings-panel').classList.add('open');
+}
+
+function closeSettings(e) {
+  if(!e || e.target===document.getElementById('settings-panel'))
+    document.getElementById('settings-panel').classList.remove('open');
+}
+
+function saveSettings() {
+  gsUrl    = document.getElementById('s-gs-url').value.trim();
+  userName = document.getElementById('s-user-name').value.trim();
+  localStorage.setItem('m_gsUrl', gsUrl);
+  localStorage.setItem('m_userName', userName);
+  if(userName) document.getElementById('m-resp').value = userName;
+  document.getElementById('settings-panel').classList.remove('open');
+  checkConnection();
+  loadFournList();
+  showToast('Paramètres enregistrés ✓','success');
+}
+
+// ═══════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════
+function showToast(msg, type='info') {
+  const existing = document.querySelector('.toast');
+  if(existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span>${type==='error'?'❌':type==='success'?'✅':'ℹ️'}</span><span>${msg}</span>`;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+</script>
+</body>
+</html>
